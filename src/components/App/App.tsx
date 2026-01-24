@@ -7,7 +7,7 @@ import MovieGrid from '../MovieGrid/MovieGrid';
 import Loader from '../Loader/Loader';
 import ErrorMessage from '../ErrorMessage/ErrorMessage';
 import MovieModal from '../MovieModal/MovieModal';
-import { fetchMovies } from '../../services/movieService';
+import fetchMovies from '../../services/movieService';
 import toast, { Toaster } from 'react-hot-toast';
 
 function App() {
@@ -36,22 +36,24 @@ function App() {
 
   return (
     <>
-      <SearchBar onSubmit={handleSubmit} />
-      <main className={css.main}>
+      <div className={css.app}>
+        <SearchBar onSubmit={handleSubmit} />
         {loading && <Loader />}
         {!loading && error && <ErrorMessage />}
 
         {!loading && !error && movies.length > 0 && (
           <MovieGrid movies={movies} onSelect={setSelectedMovie} />
         )}
+
+        <Toaster />
+
         {selectedMovie && (
           <MovieModal
             movie={selectedMovie}
             onClose={() => setSelectedMovie(null)}
           />
         )}
-        <Toaster position="top-right" />
-      </main>
+      </div>
     </>
   );
 }

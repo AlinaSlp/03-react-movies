@@ -6,11 +6,12 @@ interface MovieGridProps {
   onSelect: (movie: Movie) => void;
 }
 
-export default function MovieGrid({ movies, onSelect }: MovieGridProps) {
+function MovieGrid({ movies, onSelect }: MovieGridProps) {
   return (
+    <>
     <ul className={css.grid}>
       {/* Набір елементів списку з фільмами */}
-      {movies.map((movie) => (
+      {movies.map(movie => (
         <li key={movie.id}>
           <div className={css.card} onClick={() => onSelect(movie)}>
             <img
@@ -23,6 +24,9 @@ export default function MovieGrid({ movies, onSelect }: MovieGridProps) {
           </div>
         </li>
       ))}
-    </ul>
+      </ul>
+    </>
   );
 }
+
+export default MovieGrid;
